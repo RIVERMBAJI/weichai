@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weichai Lovol Tanzania | Generators, Machinery & Spare Parts</title>
+    <meta name="description" content="Weichai Lovol Tanzania — leading supplier of generators, heavy machinery, and genuine spare parts across Tanzania.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f1e2e;
+            --navy-mid: #1a3048;
+            --navy-light: #243f5a;
+            --gold: #c8a820;
+            --gold-light: #e0be4a;
+            --white: #ffffff;
+            --off-white: #f5f3ee;
+            --gray: #ccc9c0;
+            --text-muted: #8a8f9a;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Barlow', sans-serif; background: var(--off-white); color: var(--navy); overflow-x: hidden; }
+
+        /* ── NAV ── */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 5%; height: 72px;
+            background: rgba(15,30,46,0.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(200,168,32,0.2);
+        }
+        .nav-logo { background: #fff; padding: 7px 14px; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,0.3); display: flex; align-items: center; }
+        .nav-logo img { height: 42px; object-fit: contain; display: block; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray); text-decoration: none; transition: color 0.25s; }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-right { display: flex; align-items: center; gap: 12px; }
+        .lang-toggle { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; background: transparent; color: var(--gray); border: 1px solid rgba(255,255,255,0.2); padding: 7px 14px; border-radius: 3px; cursor: pointer; transition: all 0.25s; }
+        .lang-toggle:hover { border-color: var(--gold); color: var(--gold); }
+        .nav-cta { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; background: var(--gold); color: var(--navy); padding: 10px 22px; border-radius: 3px; text-decoration: none; transition: background 0.25s; }
+        .nav-cta:hover { background: var(--gold-light); }
+
+        /* ── PAGES ── */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* ── HERO ── */
+        .hero { position: relative; min-height: 100vh; display: flex; align-items: center; background: var(--navy); overflow: hidden; }
+        .hero-bg { position: absolute; inset: 0; background: url('https://i.ibb.co/ysYz11X/weichai-lovol.png') center/cover no-repeat; opacity: 0.12; }
+        .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(200,168,32,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(200,168,32,0.06) 1px, transparent 1px); background-size: 60px 60px; }
+        .hero-content { position: relative; z-index: 2; width: 90%; max-width: 900px; margin: 0 auto; padding-top: 100px; }
+        .hero-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+        .hero-eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--gold); }
+        .hero h1 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(3rem, 8vw, 6.5rem); line-height: 0.92; text-transform: uppercase; color: var(--white); margin-bottom: 32px; }
+        .hero h1 span { color: var(--gold); display: block; }
+        .hero-desc { font-size: 1.1rem; font-weight: 300; color: var(--gray); max-width: 520px; line-height: 1.7; margin-bottom: 48px; }
+        .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-primary { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; background: var(--gold); color: var(--navy); padding: 15px 34px; border-radius: 3px; text-decoration: none; border: none; cursor: pointer; transition: background 0.25s, transform 0.2s; display: inline-block; }
+        .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+        .btn-outline { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; background: transparent; color: var(--white); padding: 15px 34px; border-radius: 3px; text-decoration: none; border: 1px solid rgba(255,255,255,0.3); cursor: pointer; transition: border-color 0.25s, color 0.25s; }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+        .hero-stats { position: absolute; bottom: 60px; right: 5%; display: flex; gap: 48px; }
+        .stat { text-align: right; }
+        .stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 2.8rem; font-weight: 800; color: var(--gold); line-height: 1; }
+        .stat-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
+
+        /* ── SECTION COMMON ── */
+        section { padding: 90px 5%; }
+        .section-label { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+        .section-label::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+        .section-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(2rem, 5vw, 3.2rem); text-transform: uppercase; line-height: 1; color: var(--navy); margin-bottom: 16px; }
+        .section-title.light { color: var(--white); }
+        .section-sub { font-size: 1rem; font-weight: 300; color: var(--text-muted); max-width: 520px; line-height: 1.7; margin-bottom: 50px; }
+
+        /* ── PRODUCTS OVERVIEW ── */
+        .products-section { background: var(--white); }
+        .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+        .product-card { position: relative; overflow: hidden; background: var(--navy); aspect-ratio: 4/5; cursor: pointer; }
+        .product-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.5; transition: opacity 0.5s, transform 0.5s; }
+        .product-card:hover img { opacity: 0.25; transform: scale(1.05); }
+        .product-card-content { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 32px; }
+        .product-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+        .product-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 2rem; text-transform: uppercase; color: var(--white); line-height: 1; margin-bottom: 12px; }
+        .product-desc { font-size: 0.88rem; color: var(--gray); line-height: 1.6; margin-bottom: 20px; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.4s; opacity: 0; }
+        .product-card:hover .product-desc { max-height: 60px; opacity: 1; }
+        .product-link { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); text-decoration: none; display: flex; align-items: center; gap: 8px; width: fit-content; cursor: pointer; background: none; border: none; padding: 0; }
+        .product-link::after { content: '→'; transition: transform 0.2s; }
+        .product-link:hover::after { transform: translateX(4px); }
+
+        /* ── PRODUCT DETAIL PAGE ── */
+        .product-detail { padding-top: 100px; min-height: 100vh; background: var(--off-white); }
+        .product-detail-hero { background: var(--navy); padding: 80px 5% 60px; position: relative; overflow: hidden; }
+        .product-detail-hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(200,168,32,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(200,168,32,0.05) 1px, transparent 1px); background-size: 50px 50px; }
+        .product-detail-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+        .product-detail-img { border-radius: 8px; overflow: hidden; aspect-ratio: 4/3; }
+        .product-detail-img img { width: 100%; height: 100%; object-fit: cover; }
+        .product-detail-text .back-btn { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; margin-bottom: 28px; padding: 0; transition: color 0.2s; }
+        .product-detail-text .back-btn:hover { color: var(--gold); }
+        .product-detail-text .back-btn::before { content: '←'; }
+        .product-detail-text h1 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(2.5rem, 5vw, 4rem); text-transform: uppercase; color: var(--white); line-height: 1; margin-bottom: 16px; }
+        .product-detail-text p { font-size: 1rem; color: #8a9aaa; line-height: 1.7; margin-bottom: 28px; }
+        .product-body { max-width: 1200px; margin: 0 auto; padding: 60px 5%; }
+
+        /* ── PRODUCT LIST (items within a category) ── */
+        /* ===================================================
+           HOW TO ADD PRODUCTS:
+           1. Find the correct products array in the JS below
+           2. Copy an existing product object and paste it
+           3. Fill in: name, category, image URL, description, and specs
+           4. Specs is a list of "Key: Value" strings
+           =================================================== */
+        .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+        .item-card { background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 20px rgba(0,0,0,0.06); transition: transform 0.3s, box-shadow 0.3s; }
+        .item-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+        .item-card-img { aspect-ratio: 16/10; overflow: hidden; background: var(--navy-mid); }
+        .item-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+        .item-card:hover .item-card-img img { transform: scale(1.04); }
+        .item-card-body { padding: 24px; }
+        .item-card-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.4rem; text-transform: uppercase; color: var(--navy); margin-bottom: 8px; }
+        .item-card-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; }
+        .specs-list { list-style: none; padding: 0; border-top: 1px solid #eee; padding-top: 14px; }
+        .specs-list li { display: flex; justify-content: space-between; font-size: 0.82rem; padding: 5px 0; border-bottom: 1px solid #f0ede8; color: var(--navy); }
+        .specs-list li span:first-child { color: var(--text-muted); font-weight: 500; }
+        .specs-list li span:last-child { font-weight: 600; }
+        .item-enquire { display: block; margin-top: 18px; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; background: var(--gold); color: var(--navy); padding: 12px; border-radius: 4px; text-decoration: none; transition: background 0.25s; }
+        .item-enquire:hover { background: var(--gold-light); }
+
+        /* ── ABOUT ── */
+        .about-section { background: var(--navy); }
+        .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; max-width: 1200px; margin: 0 auto; }
+        .about-text p { font-size: 0.95rem; color: #8a9aaa; line-height: 1.8; margin-bottom: 20px; }
+        .clients-label { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; margin-top: 36px; }
+        .clients-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .client-card { position: relative; overflow: hidden; border-radius: 4px; aspect-ratio: 16/10; background: var(--navy-mid); border: 1px solid rgba(255,255,255,0.06); transition: border-color 0.3s; }
+        .client-card:hover { border-color: rgba(200,168,32,0.4); }
+        .client-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; transition: opacity 0.3s; }
+        .client-card:hover img { opacity: 0.9; }
+        .client-card-label { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(15,30,46,0.9)); padding: 20px 12px 8px; font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray); }
+
+        /* ── CONTACT ── */
+        .contact-section { background: var(--off-white); }
+        .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; max-width: 1100px; margin: 0 auto; }
+        .contact-detail { display: flex; align-items: flex-start; gap: 18px; padding: 20px 0; border-bottom: 1px solid rgba(0,0,0,0.08); }
+        .contact-icon { width: 42px; height: 42px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 17px; }
+        .contact-detail-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px; }
+        .contact-detail-value { font-size: 0.95rem; font-weight: 500; color: var(--navy); }
+        .contact-detail-value a { color: var(--navy); text-decoration: none; }
+        .contact-detail-value a:hover { color: var(--gold); }
+        .map-embed { margin-top: 24px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .map-embed iframe { width: 100%; height: 240px; border: none; display: block; }
+        .contact-form { background: var(--white); padding: 40px; border-radius: 6px; box-shadow: 0 4px 40px rgba(0,0,0,0.06); }
+        .form-group { margin-bottom: 18px; }
+        .form-label { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--navy-light); margin-bottom: 7px; }
+        .form-input, .form-textarea { width: 100%; padding: 13px 15px; border: 1px solid #e0ddd5; border-radius: 4px; font-family: 'Barlow', sans-serif; font-size: 0.95rem; color: var(--navy); background: var(--off-white); transition: border-color 0.25s, box-shadow 0.25s; outline: none; }
+        .form-input:focus, .form-textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,168,32,0.12); }
+        .form-textarea { resize: vertical; min-height: 110px; }
+
+        /* ── PARTNERS ── */
+        .partners-section { background: var(--white); padding: 70px 5%; }
+        .partners-row { display: flex; flex-wrap: wrap; border: 1px solid #e8e5de; border-radius: 6px; overflow: hidden; max-width: 1200px; margin: 0 auto; }
+        .partner-item { flex: 1 1 calc(20%); min-width: 110px; display: flex; align-items: center; justify-content: center; padding: 28px 16px; border-right: 1px solid #e8e5de; border-bottom: 1px solid #e8e5de; transition: background 0.25s; }
+        .partner-item:hover { background: var(--off-white); }
+        .partner-item img { max-width: 100px; max-height: 46px; width: auto; height: auto; object-fit: contain; filter: grayscale(80%) opacity(0.7); transition: filter 0.3s; }
+        .partner-item:hover img { filter: grayscale(0%) opacity(1); }
+
+        /* ── WHATSAPP BUTTON ── */
+        .whatsapp-btn { position: fixed; bottom: 28px; right: 28px; z-index: 999; width: 58px; height: 58px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.4); text-decoration: none; transition: transform 0.25s, box-shadow 0.25s; }
+        .whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.55); }
+        .whatsapp-btn svg { width: 30px; height: 30px; fill: white; }
+        .whatsapp-tooltip { position: absolute; right: 68px; background: var(--navy); color: white; font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 7px 14px; border-radius: 4px; white-space: nowrap; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+        .whatsapp-btn:hover .whatsapp-tooltip { opacity: 1; }
+
+        /* ── FOOTER ── */
+        .footer { background: var(--navy); padding: 44px 5%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; border-top: 1px solid rgba(200,168,32,0.2); }
+        .footer-logo { background: #fff; padding: 6px 12px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.25); display: flex; align-items: center; }
+        .footer-logo img { height: 34px; object-fit: contain; }
+        .footer-copy { font-size: 0.85rem; color: var(--text-muted); }
+        .footer-links { display: flex; gap: 22px; list-style: none; }
+        .footer-links a { font-size: 0.85rem; color: var(--text-muted); text-decoration: none; transition: color 0.25s; }
+        .footer-links a:hover { color: var(--gold); }
+
+        /* ── REVEAL ANIMATIONS ── */
+        .reveal { opacity: 1; transform: none; transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.animate { opacity: 0; transform: translateY(24px); }
+        .reveal.animate.visible { opacity: 1; transform: none; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 3.2rem; }
+            .hero-stats { position: static; margin-top: 56px; justify-content: flex-start; }
+            .hero-content { padding-top: 90px; }
+            .products-grid { grid-template-columns: 1fr; }
+            .product-detail-inner { grid-template-columns: 1fr; }
+            .about-inner { grid-template-columns: 1fr; gap: 40px; }
+            .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+            .partner-item { flex: 1 1 calc(33.33%); }
+            .footer { flex-direction: column; text-align: center; }
+            .hero-stats { gap: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="nav">
+    <a href="#" class="nav-logo" onclick="showPage('home'); return false;">
+        <img src="https://i.ibb.co/ysYz11X/weichai-lovol.png" alt="Weichai Lovol Tanzania">
+    </a>
+    <ul class="nav-links">
+        <li><a href="#" onclick="showPage('home', true); scrollTo('products'); return false;" data-en="Products" data-sw="Bidhaa">Products</a></li>
+        <li><a href="#" onclick="showPage('home', true); scrollTo('about'); return false;" data-en="About" data-sw="Kuhusu">About</a></li>
+        <li><a href="#" onclick="showPage('home', true); scrollTo('partners'); return false;" data-en="Partners" data-sw="Washirika">Partners</a></li>
+        <li><a href="#" onclick="showPage('home', true); scrollTo('contact'); return false;" data-en="Contact" data-sw="Wasiliana">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+        <button class="lang-toggle" onclick="toggleLang()" id="lang-btn">SW</button>
+        <a href="#" class="nav-cta" onclick="showPage('home', true); scrollTo('contact'); return false;" data-en="Get a Quote" data-sw="Omba Bei">Get a Quote</a>
+    </div>
+</nav>
+
+<!-- ── WHATSAPP BUTTON ── -->
+<a href="https://wa.me/255745999777" target="_blank" class="whatsapp-btn" aria-label="Chat on WhatsApp">
+    <div class="whatsapp-tooltip" data-en="Chat with us" data-sw="Zungumza nasi">Chat with us</div>
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+</a>
+
+<!-- ════════════════════════════════
+     HOME PAGE
+═════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <div class="hero-eyebrow" data-en="Dar es Salaam, Tanzania" data-sw="Dar es Salaam, Tanzania">Dar es Salaam, Tanzania</div>
+            <h1 data-en-h1="Power That <span>Builds Nations</span>" data-sw-h1="Nguvu Ya <span>Kujenga Taifa</span>">Power That <span>Builds Nations</span></h1>
+            <p class="hero-desc" data-en="Tanzania's trusted source for industrial generators, genuine spare parts, and heavy construction machinery — backed by world-class brands and local expertise." data-sw="Chanzo kinachoaminika cha Tanzania cha jenereta za viwanda, vipuri halisi, na mitambo mizito ya ujenzi — ikiunga mkono na bidhaa bora duniani na uzoefu wa ndani.">Tanzania's trusted source for industrial generators, genuine spare parts, and heavy construction machinery — backed by world-class brands and local expertise.</p>
+            <div class="hero-actions">
+                <a href="#" class="btn-primary" onclick="showPage('home', true); scrollTo('products'); return false;" data-en="Explore Products" data-sw="Angalia Bidhaa">Explore Products</a>
+                <a href="#" class="btn-outline" onclick="showPage('home', true); scrollTo('contact'); return false;" data-en="Request a Quote" data-sw="Omba Bei">Request a Quote</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><div class="stat-num">10+</div><div class="stat-label" data-en="Years Experience" data-sw="Miaka ya Uzoefu">Years Experience</div></div>
+            <div class="stat"><div class="stat-num">8+</div><div class="stat-label" data-en="Global Brands" data-sw="Bidhaa za Kimataifa">Global Brands</div></div>
+            <div class="stat"><div class="stat-num">50+</div><div class="stat-label" data-en="Clients Served" data-sw="Wateja Waliohudumika">Clients Served</div></div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="products-section">
+        <div style="max-width:1200px;margin:0 auto;">
+            <div class="section-label reveal visible" data-en="What We Offer" data-sw="Tunachotoa">What We Offer</div>
+            <h2 class="section-title reveal visible" data-en="Our Products" data-sw="Bidhaa Zetu">Our Products</h2>
+            <p class="section-sub reveal visible" data-en="From silent generators to heavy earthmoving equipment — we supply, install, and support the machinery that keeps Tanzania moving." data-sw="Kutoka kwa jenereta bubu hadi vifaa vizito vya ujenzi — tunasambaza, kusakinisha, na kusaidia mitambo inayoendesha Tanzania.">From silent generators to heavy earthmoving equipment — we supply, install, and support the machinery that keeps Tanzania moving.</p>
+            <div class="products-grid reveal visible">
+                <div class="product-card" onclick="showProductPage('generators')">
+                    <img src="https://i.ibb.co/d4BZpVH/closed-55.png" alt="Generators" loading="lazy">
+                    <div class="product-card-content">
+                        <div class="product-tag" data-en="Power Solutions" data-sw="Suluhisho la Nishati">Power Solutions</div>
+                        <div class="product-name" data-en="Generators" data-sw="Jenereta">Generators</div>
+                        <p class="product-desc" data-en="Industrial and commercial generators for reliable, uninterrupted power." data-sw="Jenereta za viwanda na biashara kwa nishati ya kuaminika.">Industrial and commercial generators for reliable, uninterrupted power.</p>
+                        <span class="product-link" data-en="View Range" data-sw="Angalia Orodha">View Range</span>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProductPage('spareparts')">
+                    <img src="https://i.ibb.co/r7gbVZY/diesel-filters-2-nos-combo-for-wp12c-marine-engine-weichai-original-imafg3fkxyjh88ff.webp" alt="Spare Parts" loading="lazy">
+                    <div class="product-card-content">
+                        <div class="product-tag" data-en="OEM Quality" data-sw="Ubora wa OEM">OEM Quality</div>
+                        <div class="product-name" data-en="Spare Parts" data-sw="Vipuri">Spare Parts</div>
+                        <p class="product-desc" data-en="Genuine original parts for all major brands we supply." data-sw="Vipuri halisi vya asili kwa bidhaa zote kuu tunazotoa.">Genuine original parts for all major brands we supply.</p>
+                        <span class="product-link" data-en="View Range" data-sw="Angalia Orodha">View Range</span>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProductPage('machinery')">
+                    <img src="https://i.ibb.co/1rc1DMM/FR215-E2-3.png" alt="Heavy Machinery" loading="lazy">
+                    <div class="product-card-content">
+                        <div class="product-tag" data-en="Construction" data-sw="Ujenzi">Construction</div>
+                        <div class="product-name" data-en="Heavy Machinery" data-sw="Mitambo Mizito">Heavy Machinery</div>
+                        <p class="product-desc" data-en="Excavators, loaders and construction machinery for Africa's toughest conditions." data-sw="Vifaa vya uchimbaji, mzigo na ujenzi kwa hali ngumu zaidi za Afrika.">Excavators, loaders and construction machinery for Africa's toughest conditions.</p>
+                        <span class="product-link" data-en="View Range" data-sw="Angalia Orodha">View Range</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about-section">
+        <div class="about-inner">
+            <div class="about-text">
+                <div class="section-label reveal visible" data-en="Who We Are" data-sw="Sisi Ni Nani">Who We Are</div>
+                <h2 class="section-title light reveal visible" data-en="Trusted Partners Across Tanzania" data-sw="Washirika Wanaoaminika Tanzania Nzima">Trusted Partners<br>Across Tanzania</h2>
+                <p class="reveal visible" data-en="Weichai Lovol Tanzania is a leading supplier of industrial power and construction equipment. We represent globally recognized brands and deliver solutions tailored to the Tanzanian market." data-sw="Weichai Lovol Tanzania ni msambazaji mkuu wa vifaa vya nishati ya viwanda na ujenzi. Tunawakilisha bidhaa zinazotambuliwa duniani kote na kutoa suluhisho zinazofaa kwa soko la Tanzania.">Weichai Lovol Tanzania is a leading supplier of industrial power and construction equipment. We represent globally recognized brands and deliver solutions tailored to the Tanzanian market.</p>
+                <p class="reveal visible" data-en="From government institutions to private enterprises, our clients rely on us for quality products, fast delivery, and dependable after-sales support." data-sw="Kutoka kwa taasisi za serikali hadi makampuni ya kibinafsi, wateja wetu wanategemea ubora wa bidhaa zetu, uwasilishaji wa haraka, na msaada wa kuaminika baada ya mauzo.">From government institutions to private enterprises, our clients rely on us for quality products, fast delivery, and dependable after-sales support.</p>
+                <div class="clients-label reveal" data-en="Selected Clients" data-sw="Wateja Waliochaguliwa">Selected Clients</div>
+                <div class="clients-grid reveal visible">
+                    <div class="client-card"><img src="https://i.ibb.co/GJ6TvBS/SEKRETARIETI-YA-AJIRA.jpg" alt="Sekretarieti Ya Ajira" loading="lazy"><div class="client-card-label">Sekretarieti Ya Ajira</div></div>
+                    <div class="client-card"><img src="https://i.ibb.co/b2SBDX9/wizara-ya-elimu.jpg" alt="Wizara Ya Elimu" loading="lazy"><div class="client-card-label">Wizara Ya Elimu</div></div>
+                    <div class="client-card"><img src="https://i.ibb.co/TxZp0m8p/land-scape-polisi-dodoma.jpg" alt="Polisi Dodoma" loading="lazy"><div class="client-card-label">Polisi Dodoma</div></div>
+                    <div class="client-card"><img src="https://i.ibb.co/hxWqWcXN/UBUNGO-EACL-LANDSCAPE.jpg" alt="Ubungo EACL" loading="lazy"><div class="client-card-label">Ubungo EACL</div></div>
+                    <div class="client-card"><img src="https://i.ibb.co/vBz506K/mahakama-kuu-judiciary.jpg" alt="Mahakama Kuu" loading="lazy"><div class="client-card-label">Mahakama Kuu</div></div>
+                    <div class="client-card"><img src="https://i.ibb.co/FhG2Xn4/IMG-20231108-104144.jpg" alt="TTCL" loading="lazy"><div class="client-card-label">TTCL</div></div>
+                    <div class="client-card"><img src="https://i.ibb.co/xJkzHBs/asas.jpg" alt="ASAS" loading="lazy"><div class="client-card-label">ASAS</div></div>
+                    <div class="client-card"><img src="https://i.ibb.co/tsKDLQ1/ubungo.jpg" alt="Ubungo" loading="lazy"><div class="client-card-label">Ubungo EACL</div></div>
+                </div>
+            </div>
+            <div style="padding-top:60px;">
+                <!-- extra space intentional for layout balance -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section">
+        <div class="contact-inner">
+            <div>
+                <div class="section-label reveal visible" data-en="Get In Touch" data-sw="Wasiliana Nasi">Get In Touch</div>
+                <h2 class="section-title reveal visible" data-en="Request a Quote Today" data-sw="Omba Bei Leo">Request a<br>Quote Today</h2>
+                <p class="section-sub reveal visible" data-en="Our team is ready to help you find the right equipment or parts. Send us your enquiry and we'll respond promptly." data-sw="Timu yetu iko tayari kukusaidia kupata vifaa au vipuri sahihi. Tuma ombi lako na tutajibu haraka.">Our team is ready to help you find the right equipment or parts. Send us your enquiry and we'll respond promptly.</p>
+                <div class="contact-detail reveal">
+                    <div class="contact-icon">📍</div>
+                    <div><div class="contact-detail-label" data-en="Location" data-sw="Mahali">Location</div><div class="contact-detail-value">Tazara, Dar es Salaam, Tanzania</div></div>
+                </div>
+                <div class="contact-detail reveal">
+                    <div class="contact-icon">📞</div>
+                    <div><div class="contact-detail-label" data-en="Phone" data-sw="Simu">Phone</div><div class="contact-detail-value"><a href="tel:+255745999777">+255 745 999 777</a></div></div>
+                </div>
+                <div class="contact-detail reveal">
+                    <div class="contact-icon">✉️</div>
+                    <div><div class="contact-detail-label" data-en="Email" data-sw="Barua Pepe">Email</div><div class="contact-detail-value"><a href="/cdn-cgi/l/email-protection#f29f9897819a9b91809897c0c2c2cab2959f939b9edc919d9f"><span class="__cf_email__" data-cfemail="b1dcdbd4c2d9d8d2c3dbd483818189f1d6dcd0d8dd9fd2dedc">[email&#160;protected]</span></a></div></div>
+                </div>
+                <div class="contact-detail reveal">
+                    <div class="contact-icon">💬</div>
+                    <div><div class="contact-detail-label" data-en="WhatsApp" data-sw="WhatsApp">WhatsApp</div><div class="contact-detail-value"><a href="https://wa.me/255745999777" target="_blank">+255 745 999 777</a></div></div>
+                </div>
+                <div class="map-embed reveal">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.3!2d39.2514473!3d-6.8406464!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x185c4f0afd0afffd%3A0x4433aeeaef158dc1!2sWeichai%20Power%20Tanzania%20Service%20Center!5e0!3m2!1sen!2stz!4v1"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+            <div class="contact-form reveal">
+                <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;text-transform:uppercase;margin-bottom:26px;color:var(--navy);" data-en="Send an Enquiry" data-sw="Tuma Ombi">Send an Enquiry</h3>
+                <form action="https://submit-form.com/uEGqTAzb3" method="POST">
+                    <div class="form-group">
+                        <label class="form-label" for="contact-phone" data-en="Phone Number or Email *" data-sw="Nambari ya Simu au Barua Pepe *">Phone Number or Email *</label>
+                        <input class="form-input" id="contact-phone" name="first-name" type="text" placeholder="+255 7XX XXX XXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="company-name" data-en="Company Name" data-sw="Jina la Kampuni">Company Name</label>
+                        <input class="form-input" id="company-name" name="last-name" type="text" placeholder="Your company or organisation">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="enquiry" data-en="Your Enquiry *" data-sw="Ombi Lako *">Your Enquiry *</label>
+                        <textarea class="form-textarea" id="enquiry" name="message" placeholder="Describe what you need — product type, quantity, location..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width:100%;" data-en="Send Enquiry" data-sw="Tuma Ombi">Send Enquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section id="partners" class="partners-section">
+        <div style="max-width:1200px;margin:0 auto;">
+            <div class="section-label reveal visible" data-en="Brands We Carry" data-sw="Bidhaa Tunazobeba">Brands We Carry</div>
+            <h2 class="section-title reveal visible" style="margin-bottom:36px;" data-en="Our Partners" data-sw="Washirika Wetu">Our Partners</h2>
+            <div class="partners-row reveal visible">
+                <div class="partner-item"><img src="https://i.ibb.co/1z08Bw9/weichai-power-group-logo.png" alt="Weichai Power"></div>
+                <div class="partner-item"><img src="https://i.ibb.co/WvLH326/WEICHAI-LOGO.png" alt="Weichai"></div>
+                <div class="partner-item"><img src="https://i.ibb.co/2n9mT1x/LOVOL.png" alt="Lovol"></div>
+                <div class="partner-item"><img src="https://i.ibb.co/BjRy9gF/shacman-logo-2000x1700-1.png" alt="Shacman"></div>
+                <div class="partner-item"><img src="https://i.ibb.co/1MSPX7h/asiastar-logo-5-B5-FBCD692-seeklogo-com.png" alt="Asiastar"></div>
+                <div class="partner-item"><img src="https://i.ibb.co/tMHyWtCS/JANAN-LOGO.png" alt="Janan"></div>
+                <div class="partner-item"><img src="https://i.ibb.co/YhXQRxc/PALM-MOVEMENT-1.png" alt="Palm Movement"></div>
+                <div class="partner-item"><img src="https://i.ibb.co/Fb0Rxj5/Baudouin-Transparente.png" alt="Baudouin"></div>
+                <div class="partner-item"><img src="https://i.ibb.co/M6q8rv2/yuchai-logo.png" alt="Yuchai"></div>
+                <div class="partner-item"><img src="https://i.ibb.co/mF75FML/cummins.png" alt="Cummins"></div>
+            </div>
+        </div>
+    </section>
+
+</div><!-- end #page-home -->
+
+
+<!-- ════════════════════════════════
+     PRODUCT DETAIL PAGES
+═════════════════════════════════ -->
+<div id="page-product" class="page">
+    <div class="product-detail">
+        <div class="product-detail-hero">
+            <div class="product-detail-inner">
+                <div class="product-detail-img">
+                    <img id="pd-img" src="" alt="">
+                </div>
+                <div class="product-detail-text">
+                    <button class="back-btn" onclick="showPage('home', true); scrollTo('products');" data-en="Back to Products" data-sw="Rudi kwa Bidhaa">Back to Products</button>
+                    <div class="section-label" id="pd-tag"></div>
+                    <h1 id="pd-title"></h1>
+                    <p id="pd-desc"></p>
+                    <a href="#" class="btn-primary" onclick="showPage('home', true); scrollTo('contact'); return false;" data-en="Request a Quote" data-sw="Omba Bei">Request a Quote</a>
+                </div>
+            </div>
+        </div>
+        <div class="product-body">
+            <h2 class="section-title" id="pd-items-title" style="margin-bottom:36px;"></h2>
+            <div class="items-grid" id="pd-items-grid"></div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER (shown on all pages) -->
+<footer class="footer">
+    <div class="footer-logo"><img src="https://i.ibb.co/ysYz11X/weichai-lovol.png" alt="Weichai Lovol Tanzania"></div>
+    <p class="footer-copy" data-en="© 2025 Weichai Lovol Tanzania. All rights reserved." data-sw="© 2025 Weichai Lovol Tanzania. Haki zote zimehifadhiwa.">© 2025 Weichai Lovol Tanzania. All rights reserved.</p>
+    <ul class="footer-links">
+        <li><a href="#" onclick="showPage('home', true); scrollTo('products'); return false;" data-en="Products" data-sw="Bidhaa">Products</a></li>
+        <li><a href="#" onclick="showPage('home', true); scrollTo('about'); return false;" data-en="About" data-sw="Kuhusu">About</a></li>
+        <li><a href="#" onclick="showPage('home', true); scrollTo('contact'); return false;" data-en="Contact" data-sw="Wasiliana">Contact</a></li>
+    </ul>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ══════════════════════════════════════════════════════
+   PRODUCTS DATA
+   ──────────────────────────────────────────────────────
+   TO ADD A NEW PRODUCT:
+   1. Find the right array below (generators, spareparts, or machinery)
+   2. Copy one of the existing objects { name, image, desc, specs }
+   3. Paste it at the end of the array (before the closing ] )
+   4. Fill in the details
+   5. Save and upload the file
+
+   SPECS FORMAT: ["Label: Value", "Label: Value", ...]
+   Leave specs as [] if you have no specs to show yet.
+══════════════════════════════════════════════════════ */
+
+const PRODUCTS = {
+    generators: {
+        tag: "Power Solutions",
+        title: "Generators",
+        desc: "We supply industrial, commercial, and silent diesel generators from 10kVA to 3000kVA. All units come with full warranty, installation support, and after-sales service across Tanzania.",
+        image: "https://i.ibb.co/d4BZpVH/closed-55.png",
+        itemsTitle: "Generator Range",
+        items: [
+            {
+                name: "Silent Diesel Generator 55kVA",
+                image: "https://i.ibb.co/d4BZpVH/closed-55.png",
+                desc: "Soundproof canopy generator ideal for offices, hospitals, and hotels. Low noise, fuel efficient.",
+                specs: [
+                    "Power Output: 55 kVA / 44 kW",
+                    "Engine: Weichai WP2.3D",
+                    "Fuel Type: Diesel",
+                    "Noise Level: 72 dB(A)",
+                    "Frequency: 50 Hz",
+                    "Voltage: 380V / 220V"
+                ]
+            },
+            {
+                name: "Open Frame Generator 100kVA",
+                image: "https://i.ibb.co/d4BZpVH/closed-55.png",
+                desc: "Heavy-duty open frame generator for construction sites and industrial applications.",
+                specs: [
+                    "Power Output: 100 kVA / 80 kW",
+                    "Engine: Weichai WP4.1D",
+                    "Fuel Type: Diesel",
+                    "Tank Capacity: 150 L",
+                    "Frequency: 50 Hz",
+                    "Voltage: 380V / 220V"
+                ]
+            }
+            // ← ADD MORE GENERATORS HERE
+        ]
+    },
+
+    spareparts: {
+        tag: "OEM Quality",
+        title: "Spare Parts",
+        desc: "We stock genuine original spare parts for all brands we supply. Fast delivery anywhere in Tanzania. Our parts are sourced directly from manufacturers to ensure quality and longevity.",
+        image: "https://i.ibb.co/r7gbVZY/diesel-filters-2-nos-combo-for-wp12c-marine-engine-weichai-original-imafg3fkxyjh88ff.webp",
+        itemsTitle: "Available Parts",
+        items: [
+            {
+                name: "Weichai Diesel Filter Set",
+                image: "https://i.ibb.co/r7gbVZY/diesel-filters-2-nos-combo-for-wp12c-marine-engine-weichai-original-imafg3fkxyjh88ff.webp",
+                desc: "Original Weichai diesel filters for WP12C marine and industrial engines. Sold as a combo set.",
+                specs: [
+                    "Compatible: WP12C Marine Engine",
+                    "Type: Diesel Filter Combo (x2)",
+                    "Brand: Weichai Original",
+                    "Condition: New / OEM"
+                ]
+            },
+            {
+                name: "Engine Oil Filter – Weichai WP Series",
+                image: "https://i.ibb.co/r7gbVZY/diesel-filters-2-nos-combo-for-wp12c-marine-engine-weichai-original-imafg3fkxyjh88ff.webp",
+                desc: "Genuine oil filters for Weichai WP series engines. Suitable for generators and heavy machinery.",
+                specs: [
+                    "Compatible: WP2.3 / WP4.1 / WP6",
+                    "Type: Oil Filter",
+                    "Brand: Weichai Original",
+                    "Condition: New / OEM"
+                ]
+            }
+            // ← ADD MORE SPARE PARTS HERE
+        ]
+    },
+
+    machinery: {
+        tag: "Construction",
+        title: "Heavy Machinery",
+        desc: "We supply excavators, wheel loaders, forklifts, and other construction equipment built for Africa's toughest terrains. Full after-sales service and spare parts availability guaranteed.",
+        image: "https://i.ibb.co/1rc1DMM/FR215-E2-3.png",
+        itemsTitle: "Machinery Range",
+        items: [
+            {
+                name: "Lovol FR215-E2 Excavator",
+                image: "https://i.ibb.co/1rc1DMM/FR215-E2-3.png",
+                desc: "Heavy-duty crawler excavator ideal for construction, mining, and road works across Tanzania.",
+                specs: [
+                    "Operating Weight: 21,500 kg",
+                    "Engine: Lovol Tier II",
+                    "Bucket Capacity: 0.93 m³",
+                    "Max Dig Depth: 6,495 mm",
+                    "Max Reach: 9,855 mm",
+                    "Fuel Tank: 400 L"
+                ]
+            },
+            {
+                name: "Wheel Loader – Lovol Series",
+                image: "https://i.ibb.co/1rc1DMM/FR215-E2-3.png",
+                desc: "Versatile wheel loader suitable for loading, digging, and transportation tasks on construction sites.",
+                specs: [
+                    "Rated Load: 3,000 kg",
+                    "Bucket Capacity: 1.8 m³",
+                    "Engine: Weichai WP6G125E22",
+                    "Travel Speed: 0–38 km/h",
+                    "Tipping Load: 6,200 kg"
+                ]
+            }
+            // ← ADD MORE MACHINERY HERE
+        ]
+    }
+};
+
+/* ══════════════════════════════════════════════════════
+   PAGE NAVIGATION
+══════════════════════════════════════════════════════ */
+function showPage(pageId, skipScroll) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(runReveal, 100);
+}
+
+function scrollTo(sectionId) {
+    setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) {
+            const offset = el.getBoundingClientRect().top + window.scrollY - 72;
+            window.scrollTo({ top: offset, behavior: 'smooth' });
+        }
+    }, 150);
+}
+
+function showProductPage(categoryKey) {
+    const cat = PRODUCTS[categoryKey];
+    if (!cat) return;
+
+    document.getElementById('pd-tag').textContent = cat.tag;
+    document.getElementById('pd-title').textContent = cat.title;
+    document.getElementById('pd-desc').textContent = cat.desc;
+    document.getElementById('pd-img').src = cat.image;
+    document.getElementById('pd-img').alt = cat.title;
+    document.getElementById('pd-items-title').textContent = cat.itemsTitle;
+
+    const grid = document.getElementById('pd-items-grid');
+    grid.innerHTML = '';
+
+    cat.items.forEach(item => {
+        const specRows = item.specs.map(s => {
+            const [key, ...rest] = s.split(':');
+            return `<li><span>${key}</span><span>${rest.join(':').trim()}</span></li>`;
+        }).join('');
+
+        grid.innerHTML += `
+            <div class="item-card">
+                <div class="item-card-img">
+                    <img src="${item.image}" alt="${item.name}" loading="lazy">
+                </div>
+                <div class="item-card-body">
+                    <div class="item-card-name">${item.name}</div>
+                    <p class="item-card-desc">${item.desc}</p>
+                    ${item.specs.length ? `<ul class="specs-list">${specRows}</ul>` : ''}
+                    <a href="#" class="item-enquire" onclick="showPage('home', true); scrollTo('contact'); return false;">Request a Quote</a>
+                </div>
+            </div>
+        `;
+    });
+
+    showPage('product');
+}
+
+/* ══════════════════════════════════════════════════════
+   LANGUAGE TOGGLE (English / Swahili)
+══════════════════════════════════════════════════════ */
+let currentLang = 'en';
+
+function toggleLang() {
+    currentLang = currentLang === 'en' ? 'sw' : 'en';
+    document.getElementById('lang-btn').textContent = currentLang === 'en' ? 'SW' : 'EN';
+    applyLang();
+}
+
+function applyLang() {
+    const lang = currentLang;
+
+    // Simple text elements
+    document.querySelectorAll('[data-en]').forEach(el => {
+        if (el.tagName !== 'H1') {
+            el.textContent = el.getAttribute('data-' + lang) || el.getAttribute('data-en');
+        }
+    });
+
+    // Hero H1 (has inner HTML span)
+    const h1 = document.querySelector('.hero h1');
+    if (h1) {
+        h1.innerHTML = h1.getAttribute('data-' + lang + '-h1') || h1.getAttribute('data-en-h1');
+    }
+}
+
+/* ══════════════════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════════════════ */
+function runReveal() {
+    const reveals = document.querySelectorAll('.reveal:not(.visible)');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => observer.observe(el));
+}
+
+runReveal();
+
+// Nav scroll effect
+const nav = document.querySelector('.nav');
+window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 60 ? 'rgba(15,30,46,0.99)' : 'rgba(15,30,46,0.97)';
+});
+</script>
